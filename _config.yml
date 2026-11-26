@@ -1,0 +1,48 @@
+# GitHub Pages bu dosyayı okuyup siteyi kendisi derler (lokalde Ruby gerekmez).
+# Repo adı: <busolbuse>.github.io  → site https://<busolbuse>.github.io
+
+title: "Buse Berren ÜNAL"
+tagline_en: "Software developer & security researcher"
+tagline_tr: "Yazılım geliştirici & güvenlik araştırmacısı"
+description: "Vulnerability research, CVE write-ups and security tooling."
+url: "https://busolbuse.github.io"
+baseurl: ""
+
+author:
+  name: "Buse Berren ÜNAL"
+  github: "busolbuse"
+  linkedin: "Buse Berren ÜNAL"
+  x: "BusolBuse7"
+
+# tr/_posts altındaki yazılar otomatik "tr" kategorisi alır → /tr/2026/11/26/baslik/
+# _posts altındakiler İngilizce → /2026/11/26/baslik/
+permalink: /:categories/:year/:month/:day/:title/
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default, lang: en }
+  - scope: { path: "", type: posts }
+    values: { layout: post, lang: en }
+  - scope: { path: "tr" }
+    values: { lang: tr }
+  - scope: { path: "tr", type: posts }
+    values: { layout: post, lang: tr }
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

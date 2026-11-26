@@ -1,0 +1,6 @@
+# - name: tool-name
+#   repo: https://github.com/KULLANICI-ADIN/tool-name
+#   lang: Go
+#   desc_en: One sentence on what it does.
+#   desc_tr: Ne yaptığını anlatan tek cümle.
+[]

@@ -1,0 +1,28 @@
+en:
+  home: Home
+  posts: Posts
+  cves: CVEs
+  projects: Projects
+  talks: Talks
+  about: About
+  recent: Recent posts
+  all_posts: All posts
+  read: Read
+  other_lang: Türkçe
+  other_lang_url: /tr/
+  disclosure: Disclosure timeline
+  no_items: Nothing here yet — work in progress.
+tr:
+  home: Ana Sayfa
+  posts: Yazılar
+  cves: CVE'ler
+  projects: Projeler
+  talks: Konuşmalar
+  about: Hakkımda
+  recent: Son yazılar
+  all_posts: Tüm yazılar
+  read: Oku
+  other_lang: English
+  other_lang_url: /
+  disclosure: Bildirim zaman çizelgesi
+  no_items: Henüz bir şey yok — üzerinde çalışılıyor.

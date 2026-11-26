@@ -1,0 +1,13 @@
+# Yalnızca YAYINLANMIŞ (fix çıkmış, advisory public) bulguları buraya ekle.
+# Henüz kamuya açık olmayan bulgular research/findings/takip.md'de kalır.
+#
+# - id: CVE-2027-00000          # veya GHSA-xxxx-xxxx-xxxx
+#   project: owner/repo
+#   type: SSRF
+#   severity: High              # Critical / High / Medium / Low
+#   cvss: 8.1
+#   date: 2027-01-15            # advisory yayın tarihi
+#   advisory: https://github.com/owner/repo/security/advisories/GHSA-...
+#   post_en: /2027/01/20/slug/
+#   post_tr: /tr/2027/01/20/slug/
+[]

@@ -1,0 +1,39 @@
+{%- comment -%} include.kind: cves|projects|talks, include.lang: en|tr {%- endcomment -%}
+{%- assign t = site.data.i18n[include.lang] -%}
+{%- assign items = site.data[include.kind] -%}
+{%- if items.size == 0 -%}
+  <p class="muted">{{ t.no_items }}</p>
+{%- elsif include.kind == "cves" -%}
+<table class="table">
+  <thead><tr><th>ID</th><th>Project</th><th>Type</th><th>Severity</th><th>Date</th></tr></thead>
+  <tbody>
+  {%- assign sorted = items | sort: "date" | reverse -%}
+  {%- for c in sorted -%}
+    {%- if include.lang == "tr" -%}{%- assign link = c.post_tr | default: c.post_en -%}{%- else -%}{%- assign link = c.post_en | default: c.post_tr -%}{%- endif -%}
+    <tr>
+      <td>{% if link %}<a href="{{ link | relative_url }}">{{ c.id }}</a>{% else %}<a href="{{ c.advisory }}">{{ c.id }}</a>{% endif %}</td>
+      <td>{{ c.project }}</td>
+      <td>{{ c.type }}</td>
+      <td><span class="sev sev-{{ c.severity | downcase }}">{{ c.severity }}{% if c.cvss %} ({{ c.cvss }}){% endif %}</span></td>
+      <td>{{ c.date | date: "%Y-%m" }}</td>
+    </tr>
+  {%- endfor -%}
+  </tbody>
+</table>
+{%- elsif include.kind == "projects" -%}
+<ul class="cards">
+  {%- for pr in items -%}
+  <li><a href="{{ pr.repo }}"><strong>{{ pr.name }}</strong></a> <span class="tag">{{ pr.lang }}</span>
+    <p>{% if include.lang == "tr" %}{{ pr.desc_tr }}{% else %}{{ pr.desc_en }}{% endif %}</p></li>
+  {%- endfor -%}
+</ul>
+{%- elsif include.kind == "talks" -%}
+<ul class="post-list">
+  {%- assign sorted = items | sort: "date" | reverse -%}
+  {%- for k in sorted -%}
+  <li><time>{{ k.date | date: "%d.%m.%Y" }}</time> <strong>{{ k.title }}</strong> — {{ k.event }}
+    {% if k.video %}<a href="{{ k.video }}">video</a>{% endif %}
+    {% if k.slides %}<a href="{{ k.slides | relative_url }}">slides</a>{% endif %}</li>
+  {%- endfor -%}
+</ul>
+{%- endif -%}
