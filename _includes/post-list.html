@@ -1,9 +1,5 @@
 {%- comment -%} include.lang: en|tr, include.limit: number (optional) {%- endcomment -%}
-{%- if include.lang == "tr" -%}
-  {%- assign posts = site.categories.tr -%}
-{%- else -%}
-  {%- assign posts = site.posts | where_exp: "x", "x.lang != 'tr'" -%}
-{%- endif -%}
+{%- assign posts = site.posts | where: "lang", include.lang -%}
 {%- assign limit = include.limit | default: 1000 -%}
 {%- if posts.size == 0 -%}
   <p class="muted">{{ site.data.i18n[include.lang].no_items }}</p>
