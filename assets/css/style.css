@@ -47,8 +47,7 @@ a:hover { color: var(--accent2); text-decoration: underline; text-underline-offs
 }
 .brand {
   font-family: var(--mono); font-weight: 700; font-size: 18px;
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: var(--accent2);
 }
 .brand:hover { text-decoration: none; opacity: .85; }
 nav { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 15px; }
