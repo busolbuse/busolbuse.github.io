@@ -7,10 +7,15 @@
 <ul class="post-list">
   {%- for post in posts limit: limit -%}
   <li>
-    <time>{{ post.date | date: "%d.%m.%Y" }}</time>
-    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    {%- if post.cve %} <span class="tag">{{ post.cve }}</span>{% endif -%}
-    {%- if post.excerpt %}<p class="excerpt">{{ post.excerpt | strip_html | truncatewords: 30 }}</p>{% endif -%}
+    <a class="idx-link" href="{{ post.url | relative_url }}">
+      <time class="idx-date">{{ post.date | date: "%Y.%m.%d" }}</time>
+      <span class="idx-title">{{ post.title }}</span>
+      <span class="idx-leader"></span>
+      {%- if post.cve -%}<span class="idx-meta tag">{{ post.cve }}</span>
+      {%- elsif post.severity -%}<span class="idx-meta sev sev-{{ post.severity | downcase }}">{{ post.severity }}</span>
+      {%- endif -%}
+    </a>
+    {%- if post.excerpt %}<p class="excerpt">{{ post.excerpt | strip_html | truncatewords: 26 }}</p>{% endif -%}
   </li>
   {%- endfor -%}
 </ul>

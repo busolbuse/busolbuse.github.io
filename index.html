@@ -3,6 +3,11 @@ title: "Home"
 lang: en
 permalink: /
 ---
+<p class="eyebrow">whoami · application-security research</p>
 <p class="lead">{{ site.tagline_en }}. I read open-source code, report what I find through coordinated disclosure, and write up how it works.</p>
-<h2>{{ site.data.i18n.en.recent }}</h2>
-{% include post-list.html lang="en" limit=10 %}
+<div class="panel">
+  <div class="panel-bar">{{ site.data.i18n.en.recent }}<span class="dots">● ● ●</span></div>
+  <div class="panel-body">
+    {% include post-list.html lang="en" limit=10 %}
+  </div>
+</div>
