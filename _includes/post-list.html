@@ -13,6 +13,7 @@
       <span class="idx-leader"></span>
       {%- if post.cve -%}<span class="idx-meta tag">{{ post.cve }}</span>
       {%- elsif post.severity -%}<span class="idx-meta sev sev-{{ post.severity | downcase }}">{{ post.severity }}</span>
+      {%- elsif post.label -%}<span class="idx-meta label">{{ post.label }}</span>
       {%- endif -%}
     </a>
     {%- if post.excerpt %}<p class="excerpt">{{ post.excerpt | strip_html | truncatewords: 26 }}</p>{% endif -%}

@@ -1,5 +1,6 @@
 ---
 title: "Red-teaming a regex-based prompt-injection scanner: zero-width and homoglyph bypasses"
+label: "contribution"
 translation: /tr/2026/12/22/regex-injection-tarayicisini-red-team/
 ---
 

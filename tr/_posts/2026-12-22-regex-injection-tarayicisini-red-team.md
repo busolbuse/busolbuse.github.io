@@ -1,5 +1,6 @@
 ---
 title: "Regex tabanlı bir prompt-injection tarayıcısını red-team etmek: zero-width ve homoglyph kaçışları"
+label: "katkı"
 translation: /2026/12/22/red-teaming-a-regex-injection-scanner/
 ---
 

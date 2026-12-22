@@ -8,6 +8,7 @@ layout: default
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time>
       {% if page.cve %} · <span class="tag">{{ page.cve }}</span>{% endif %}
       {% if page.severity %} · <span class="sev sev-{{ page.severity | downcase }}">{{ page.severity }}</span>{% endif %}
+      {% if page.label %} · <span class="label">{{ page.label }}</span>{% endif %}
       {% if page.translation %} · <a href="{{ page.translation | relative_url }}">{{ site.data.i18n[page.lang].other_lang }}</a>{% endif %}
     </p>
   </header>

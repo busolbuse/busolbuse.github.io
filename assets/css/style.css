@@ -109,6 +109,10 @@ h3::before { content: "## "; }
   font-family: var(--mono); font-size: 12px; border: 1px solid var(--accent);
   color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 1px 9px;
 }
+.label {
+  font-family: var(--mono); font-size: 12px; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px;
+}
 .sev { font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
 .sev-critical { color: var(--crit); } .sev-high { color: var(--high); }
 .sev-medium { color: var(--med); } .sev-low { color: var(--low); }
